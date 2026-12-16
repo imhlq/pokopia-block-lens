@@ -358,8 +358,10 @@ static DWORD WINAPI run_overlay(void *unused)
     return 0;
 }
 
-int overlay_start(void)
+int overlay_start(const MtHost *host, MtMod *mod)
 {
+    (void)host;
+    (void)mod;
     AcquireSRWLockExclusive(&worker_lock);
     if (!worker.thread && GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,
                                              window_class, &worker.module)) {

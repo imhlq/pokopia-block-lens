@@ -7,14 +7,17 @@
 #include <stdint.h>
 #include <modtopia/modtopia.h>
 
+#include "game_layout.h"
+
 typedef struct BlockItem {
     uint16_t name_id;
     uint16_t item_id;
 } BlockItem;
 
-BlockItem block_item(uint16_t terrain_id, uint16_t part_variation);
+BlockItem block_item(const GameLayout *layout, uint16_t terrain_id, uint16_t part_variation);
 
 /* Call from the game thread. The result uses the game's selected language. */
-bool block_name(const MtHost *host, uint64_t base, uint16_t name_id, char *out, size_t capacity);
+bool block_name(const MtHost *host, uint64_t base, const GameLayout *layout,
+                uint16_t name_id, char *out, size_t capacity);
 
 #endif

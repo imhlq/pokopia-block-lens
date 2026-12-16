@@ -5,6 +5,8 @@
 #include <stdbool.h>
 #include <modtopia/modtopia.h>
 
+#include "game_layout.h"
+
 typedef struct BlockTarget {
     uint16_t terrain_id;
     uint16_t part_variation;
@@ -13,6 +15,6 @@ typedef struct BlockTarget {
 } BlockTarget;
 
 /* Call on the game thread. Returns false when the view has no block target. */
-bool block_target(const MtHost *host, uint64_t base, BlockTarget *target);
+bool block_target(const MtHost *host, uint64_t base, const GameLayout *layout, BlockTarget *target);
 
 #endif

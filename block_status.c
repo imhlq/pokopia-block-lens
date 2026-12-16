@@ -2,10 +2,7 @@
 
 #include <stdio.h>
 
-enum {
-    LANGUAGE = 0x36ca680,
-    NONE = -1,
-};
+enum { NONE = -1 };
 
 enum CropStage { NOT_A_CROP, DRY, SPROUT, GROWING, RIPE };
 
@@ -63,11 +60,11 @@ static const StatusText languages[] = {
     {"碎岩", "居合劈", "干枯 | 水枪", "发芽", "生长中", "可收获"},
 };
 
-int block_status(const MtHost *host, uint64_t base, const BlockTarget *target,
+int block_status(const MtHost *host, uint64_t base, const GameLayout *layout, const BlockTarget *target,
                  unsigned item_id, char *out, size_t capacity) {
     uint64_t language_address;
     uint32_t language;
-    if (host->mem_read(base + LANGUAGE, &language_address, sizeof language_address) != MT_OK ||
+    if (host->mem_read(base + layout->language, &language_address, sizeof language_address) != MT_OK ||
         !language_address ||
         host->mem_read(language_address, &language, sizeof language) != MT_OK ||
         language >= sizeof languages / sizeof languages[0])

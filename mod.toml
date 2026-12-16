@@ -1,10 +1,10 @@
 id = "block_lens"
 name = "JADE for Pokopia"
-version = "1.2.2"
+version = "1.3.0"
 description = "Shows information about what you are looking at."
 license = "MIT"
 loader = ">=0.7.0 <1.0.0"
-game = ["2.0.1"]
+game = ["2.0.1", "3.0.0"]
 affects = "visual"
 
 [[settings]]
